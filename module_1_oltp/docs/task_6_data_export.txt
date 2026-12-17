@@ -1,0 +1,46 @@
+MODULE 1 - EXERCISE 4: DATA EXPORT
+
+Task 6: Write a Bash script to export all rows from the sales_data table.
+
+1. Bash Script: datadump.sh
+
+#!/bin/bash
+
+mysqldump -u root -p sales sales_data > sales_data.sql
+
+2. Execution Command
+
+chmod +x datadump.sh
+./datadump.sh
+
+3. Output Verification
+
+Command:
+ls -lh sales_data.sql
+
+Output:
+-rw-r--r-- 1 theia users 116K Dec 17 09:55 sales_data.sql
+
+4. Export Content Verification
+
+Command:
+head -20 sales_data.sql
+
+Output:
+MySQL dump 10.13, Distrib 8.0.46
+Database: sales
+
+Command:
+grep -c "INSERT INTO" sales_data.sql
+
+Output:
+1
+
+Note:
+MySQL mysqldump uses extended INSERT statements by default, allowing multiple records to be exported within a single INSERT statement.
+
+Final output:
+-- Dump completed on 2026-12-17 09:55:50
+
+Result:
+Successfully exported the sales_data table into sales_data.sql using mysqldump.

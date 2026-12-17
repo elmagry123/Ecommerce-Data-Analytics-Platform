@@ -1,0 +1,37 @@
+MODULE 1 - EXERCISES 4 & 5: INDEXING
+
+Task 4: Create an Index
+
+SQL Statement:
+
+CREATE INDEX ts
+ON sales_data (`timestamp`);
+
+Execution Output:
+
+Query OK, 0 rows affected (0.27 sec)
+Records: 0
+Duplicates: 0
+Warnings: 0
+
+Task 5: List Indexes
+
+SQL Statement:
+
+SHOW INDEX FROM sales_data;
+
+Query Output:
+
+Table: sales_data
+Non_unique: 1
+Key_name: ts
+Seq_in_index: 1
+Column_name: timestamp
+Collation: A
+Cardinality: 2605
+Index_type: BTREE
+Visible: YES
+
+Result:
+
+Successfully created and verified the index named ts on the timestamp column of sales_data.

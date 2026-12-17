@@ -1,0 +1,37 @@
+MODULE 1 - EXERCISE 3: LOAD THE DATA
+
+Task: Import oltpdata.csv into the sales_data table and count the records.
+
+1. SQL Statement - Import Data
+
+USE sales;
+
+LOAD DATA LOCAL INFILE '/home/project/oltpdata.csv'
+INTO TABLE sales_data
+FIELDS TERMINATED BY ','
+LINES TERMINATED BY '\n'
+(product_id, customer_id, price, quantity, `timestamp`);
+
+2. Import Output
+
+Query OK, 2605 rows affected (0.19 sec)
+Records: 2605
+Deleted: 0
+Skipped: 0
+Warnings: 0
+
+3. SQL Statement - Count Records
+
+SELECT COUNT(*) AS total_records
+FROM sales_data;
+
+4. Query Output
+
++---------------+
+| total_records |
++---------------+
+|          2605 |
++---------------+
+1 row in set (0.00 sec)
+
+Result: Successfully imported and verified 2605 records.
