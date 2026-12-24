@@ -1,0 +1,156 @@
+MODULE 2 - EXERCISE 1: CHECK THE LAB ENVIRONMENT
+
+1. Check MongoDB Tools
+
+mongoimport --version
+Version: 100.20.1
+
+mongoexport --version
+Version: 100.20.1
+
+Result: Both MongoDB Database Tools are already installed.
+
+2. Download JSON File
+
+wget https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBM-DB0321EN-SkillsNetwork/nosql/catalog.json
+
+File: catalog.json
+
+3. Verify Downloaded File
+
+ls -lh catalog.json
+
+Output:
+-rw-r--r-- 1 theia users 37K Sep 29 2022 catalog.json
+
+4. Count JSON Documents
+
+wc -l catalog.json
+
+Output:
+437 catalog.json
+
+Result:
+Successfully downloaded catalog.json.
+The file contains 437 JSON documents in JSON Lines format.
+
+MODULE 2 - EXERCISE 2: IMPORT DATA INTO MONGODB
+
+1. Import Command
+
+mongoimport --host 172.21.96.247 --port 27017
+--username root
+--authenticationDatabase admin
+--db electronics
+--collection electronics
+--file catalog.json
+
+2. Import Output
+
+438 document(s) imported successfully.
+0 document(s) failed to import.
+
+3. List Databases
+
+show dbs
+
+Output:
+admin
+config
+electronics
+local
+
+4. Select Database
+
+use electronics
+
+Output:
+switched to db electronics
+
+5. List Collections
+
+show collections
+
+Output:
+electronics
+
+6. Count Documents
+
+db.electronics.countDocuments()
+
+Output:
+438
+
+Result:
+Successfully imported and verified 438 documents
+in the electronics collection.
+
+TASK: DISPLAY THE FIRST FIVE DOCUMENTS
+
+Query:
+
+db.electronics.find().limit(5).pretty()
+
+Result:
+Successfully retrieved and displayed the first
+5 documents from the electronics collection.
+
+Fields:
+- _id
+- type
+- model
+- screen size
+
+TASK: COUNT THE NUMBER OF LAPTOPS
+
+Query:
+
+db.electronics.countDocuments({ type: "laptop" })
+
+Output:
+
+389
+
+Result:
+There are 389 laptop documents in the electronics collection.
+
+TASK: COUNT SMARTPHONES WITH SCREEN SIZE OF 6 INCHES
+
+Query:
+
+db.electronics.countDocuments({
+    type: "smart phone",
+    "screen size": 6
+})
+
+Output:
+
+8
+
+Note:
+The actual device type in the dataset is "smart phone",
+not "mobile phone".
+
+Result:
+There are 8 smartphones with a screen size of 6 inches.
+
+TASK: CALCULATE AVERAGE SCREEN SIZE OF SMARTPHONES
+
+Query:
+
+db.electronics.aggregate([
+    { $match: { type: "smart phone" } },
+    {
+        $group: {
+            _id: null,
+            averageScreenSize: { $avg: "$screen size" }
+        }
+    }
+])
+
+Output:
+
+{ _id: null, averageScreenSize: 6 }
+
+Result:
+The average screen size of all smartphones is 6 inches.
