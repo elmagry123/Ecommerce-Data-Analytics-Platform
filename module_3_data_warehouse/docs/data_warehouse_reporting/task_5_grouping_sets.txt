@@ -1,0 +1,82 @@
+# Task 5 – GROUPING SETS Query
+
+## 1. Overview
+**Module:** Module 3 – Data Warehouse and Data Integration  
+**Exercise:** Data Warehouse Reporting  
+**Task:** Task 5 – Create a GROUPING SETS Query  
+**Database:** Test1  
+**DBMS:** PostgreSQL  
+
+## 2. Objective
+Create a GROUPING SETS query to calculate total sales across different grouping levels:
+
+- Total sales for each country and category.
+- Total sales for each country.
+- Total sales for each category.
+- Grand total sales across all countries and categories.
+
+## 3. SQL Query
+
+```sql
+SELECT
+    TRIM(co.country) AS country,
+    TRIM(ca.category) AS category,
+    SUM(f.amount) AS total_sales
+FROM public."FactSales" f
+JOIN public."DimCountry" co
+    ON f.countryid = co.countryid
+JOIN public."DimCategory" ca
+    ON f.categoryid = ca.categoryid
+GROUP BY GROUPING SETS (
+    (co.country, ca.category),
+    (co.country),
+    (ca.category),
+    ()
+)
+ORDER BY country, category;
+```
+
+## 4. Execution Result
+**Status:** Successfully executed.
+
+The query returned the following types of results:
+
+| Grouping Level | Description |
+|---|---|
+| Country + Category | Sales for each category within each country |
+| Country | Total sales for each country |
+| Category | Total sales for each category across all countries |
+| Grand Total | Total sales across the entire dataset |
+
+## 5. Key Results
+
+### Total Sales by Category
+
+| Category | Total Sales |
+|---|---:|
+| Toys | 240,736,378 |
+| Sports | 240,709,913 |
+| Software | 240,289,802 |
+| Electronics | 239,912,568 |
+| Books | 239,357,597 |
+
+### Country Examples
+
+| Country | Total Sales |
+|---|---:|
+| Thailand | 21,848,776 |
+| Egypt | 21,379,967 |
+
+### Grand Total Sales
+
+**1,201,006,258**
+
+## 6. Notes
+- `GROUPING SETS` allows multiple grouping levels to be calculated in a single query.
+- Rows where `category` is NULL represent country subtotals.
+- Rows where `country` is NULL represent category totals.
+- A row where both `country` and `category` are NULL represents the grand total.
+- `TRIM()` removes trailing spaces from values stored in `CHAR` columns.
+
+## 7. Conclusion
+Successfully implemented and executed a GROUPING SETS query in PostgreSQL to generate detailed sales summaries, country-level totals, category-level totals, and the overall grand total.

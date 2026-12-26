@@ -1,0 +1,66 @@
+# Task 8 – Materialized View (MQT Equivalent)
+
+## 1. Overview
+**Module:** Module 3 – Data Warehouse and Data Integration  
+**Exercise:** Data Warehouse Reporting  
+**Task:** Task 8 – Create an MQT  
+**Database:** Test1  
+**DBMS:** PostgreSQL  
+
+## 2. Objective
+Create a database object named `total_sales_per_country` containing two columns:
+
+- `country`
+- `total_sales`
+
+The object stores precomputed total sales for each country.
+
+## 3. Implementation
+Since PostgreSQL does not use IBM Db2's MQT syntax, a MATERIALIZED VIEW was used as the PostgreSQL equivalent.
+
+### SQL Query
+
+```sql
+CREATE MATERIALIZED VIEW public.total_sales_per_country AS
+SELECT
+    TRIM(c.country) AS country,
+    SUM(f.amount) AS total_sales
+FROM public."FactSales" f
+JOIN public."DimCountry" c
+    ON f.countryid = c.countryid
+GROUP BY c.country;
+```
+
+## 4. Verification Query
+
+```sql
+SELECT *
+FROM public.total_sales_per_country
+ORDER BY total_sales DESC;
+```
+
+## 5. Execution Result
+**Status:** Successfully created and queried.
+
+- Total records: 56 countries.
+- The results were sorted in descending order by total sales.
+
+## 6. Key Results
+
+| Metric | Result |
+|---|---:|
+| Highest Sales Country | Thailand |
+| Highest Total Sales | 21,848,776 |
+| Lowest Sales Country | Sweden |
+| Lowest Total Sales | 21,000,525 |
+| Egypt Total Sales | 21,379,967 |
+| Grand Total Sales | 1,201,006,258 |
+
+## 7. Notes
+- A MATERIALIZED VIEW stores the result of a query physically.
+- Unlike a regular VIEW, its stored data does not automatically update when source tables change.
+- `REFRESH MATERIALIZED VIEW` can be used to refresh its data.
+- The object contains one aggregated record per country.
+
+## 8. Conclusion
+Successfully created and verified the `total_sales_per_country` materialized view in PostgreSQL, providing precomputed country-level sales summaries as an equivalent implementation of the requested MQT.

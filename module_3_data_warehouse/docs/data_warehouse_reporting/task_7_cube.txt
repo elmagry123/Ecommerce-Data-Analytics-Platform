@@ -1,0 +1,70 @@
+# Task 7 – CUBE Query
+
+## 1. Overview
+**Module:** Module 3 – Data Warehouse and Data Integration  
+**Exercise:** Data Warehouse Reporting  
+**Task:** Task 7 – Create a CUBE Query  
+**Database:** Test1  
+**DBMS:** PostgreSQL  
+
+## 2. Objective
+Create a CUBE query to calculate average sales using the year and country dimensions.
+
+The query generates four aggregation levels:
+
+- Average sales for each country within each year.
+- Average sales for each year across all countries.
+- Average sales for each country across all years.
+- Grand average across the entire dataset.
+
+## 3. SQL Query
+
+```sql
+SELECT
+    d.year,
+    TRIM(c.country) AS country,
+    AVG(f.amount) AS average_sales
+FROM public."FactSales" f
+JOIN public."DimDate" d
+    ON f.dateid = d.dateid
+JOIN public."DimCountry" c
+    ON f.countryid = c.countryid
+GROUP BY CUBE (
+    d.year,
+    c.country
+)
+ORDER BY d.year, country;
+```
+
+## 4. Execution Result
+**Status:** Successfully executed.
+
+The query returned average sales at all four grouping levels.
+
+## 5. Key Results
+
+### Average Sales by Year
+
+| Year | Average Sales |
+|---|---:|
+| 2019 | 3999.69 |
+| 2020 | 3995.23 |
+| 2021 | 4015.18 |
+| All Years | 4003.35 |
+
+### Example Country Result
+
+| Country | Average Sales |
+|---|---:|
+| Egypt | 3991.03 |
+
+## 6. Notes
+- `CUBE` generates all possible grouping combinations for the specified columns.
+- `AVG()` calculates the average sales amount.
+- Rows where `country` is NULL represent yearly averages across all countries.
+- Rows where `year` is NULL represent country averages across all years.
+- A row where both columns are NULL represents the grand average.
+- `TRIM()` removes trailing spaces from CHAR columns.
+
+## 7. Conclusion
+Successfully implemented and executed a CUBE query in PostgreSQL to calculate average sales across different combinations of year and country dimensions.

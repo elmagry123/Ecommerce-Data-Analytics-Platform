@@ -1,4 +1,3 @@
-
 # Ecommerce Data Analytics Platform
 
 An end-to-end data engineering project that simulates the data infrastructure of an e-commerce platform called **SoftCart**.
@@ -15,7 +14,7 @@ SoftCart uses a hybrid data architecture combining relational databases, NoSQL d
 |---|---|
 | MySQL | OLTP database for transactional data |
 | MongoDB | NoSQL database for product catalog data |
-| PostgreSQL | Staging data warehouse |
+| PostgreSQL | Data warehouse and staging database |
 | Hadoop | Distributed storage and big data processing infrastructure |
 | Apache Spark | Large-scale data processing and analytics |
 | Apache Airflow | Workflow orchestration and scheduling |
@@ -27,7 +26,7 @@ SoftCart uses a hybrid data architecture combining relational databases, NoSQL d
 |---|---|---|
 | Module 1 | OLTP Database Design and Implementation | Completed |
 | Module 2 | NoSQL Data Repository | Completed |
-| Module 3 | Data Warehouse and Data Integration | Planned |
+| Module 3 | Data Warehouse and Data Integration | Completed |
 | Module 4 | Big Data Platform | Planned |
 | Module 5 | Data Analytics | Planned |
 | Module 6 | Dashboard and Reporting | Planned |
@@ -36,19 +35,25 @@ SoftCart uses a hybrid data architecture combining relational databases, NoSQL d
 
 ```text
 Ecommerce-Data-Analytics-Platform/
-│
-├── module_1_oltp/
-│   ├── sql/
-│   ├── docs/
-│   ├── scripts/
-│   └── README.md
-│
-├── module_2_nosql/
-│   ├── docs/
-│   ├── scripts/
-│   └── README.md
-│
-└── README.md
+|
+|-- module_1_oltp/
+|   |-- sql/
+|   |-- docs/
+|   |-- scripts/
+|   |-- README.md
+|
+|-- module_2_nosql/
+|   |-- docs/
+|   |-- scripts/
+|   |-- README.md
+|
+|-- module_3_data_warehouse/
+|   |-- sql/
+|   |-- docs/
+|   |   |-- data_warehouse_reporting/
+|   |-- README.md
+|
+|-- README.md
 ```
 
 ## Completed Modules
@@ -79,6 +84,35 @@ Key tasks:
 
 **Technologies:** MongoDB, mongosh, MongoDB Database Tools, JSON, CSV, Bash.
 
+### Module 3: Data Warehouse and Data Integration
+
+Designed and implemented a Data Warehouse using PostgreSQL.
+
+Key tasks:
+
+**Exercise 1 – Design a Data Warehouse**
+- Designed a Star Schema using pgAdmin ERD Tool.
+- Created four dimension tables and one fact table.
+- Defined primary keys and foreign key relationships.
+- Generated SQL scripts and implemented the database schema.
+
+**Exercise 2 – Data Warehouse Reporting**
+- Created and populated four reporting tables.
+- Loaded 301,157 records from CSV files.
+- Implemented advanced SQL aggregation queries using:
+  - `GROUPING SETS`
+  - `ROLLUP`
+  - `CUBE`
+- Created a materialized view named `total_sales_per_country` as a PostgreSQL equivalent of an MQT.
+
+**Key Results:**
+- Total sales: 1,201,006,258
+- Countries analyzed: 56
+- Highest sales country: Thailand
+- Lowest sales country: Sweden
+
+**Technologies:** PostgreSQL, pgAdmin 4, SQL, CSV.
+
 ## Learning Goals
 
 - Design and implement relational databases.
@@ -92,6 +126,6 @@ Key tasks:
 
 The project is being developed incrementally.
 
-**2 out of 6 modules have been completed.**
+**3 out of 6 modules have been completed.**
 
 Each completed module includes its implementation scripts, documentation, and practical results.

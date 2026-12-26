@@ -1,0 +1,69 @@
+# Task 6 – ROLLUP Query
+
+## 1. Overview
+**Module:** Module 3 – Data Warehouse and Data Integration  
+**Exercise:** Data Warehouse Reporting  
+**Task:** Task 6 – Create a ROLLUP Query  
+**Database:** Test1  
+**DBMS:** PostgreSQL  
+
+## 2. Objective
+Create a ROLLUP query to calculate total sales at different aggregation levels:
+
+- Total sales for each country within each year.
+- Total sales for each year across all countries.
+- Grand total sales across all years and countries.
+
+## 3. SQL Query
+
+```sql
+SELECT
+    d.year,
+    TRIM(c.country) AS country,
+    SUM(f.amount) AS total_sales
+FROM public."FactSales" f
+JOIN public."DimDate" d
+    ON f.dateid = d.dateid
+JOIN public."DimCountry" c
+    ON f.countryid = c.countryid
+GROUP BY ROLLUP (
+    d.year,
+    c.country
+)
+ORDER BY d.year, country;
+```
+
+## 4. Execution Result
+**Status:** Successfully executed.
+
+The query returned sales summaries for each country and year, yearly subtotals, and the overall grand total.
+
+## 5. Key Results
+
+### Annual Sales Summary
+
+| Year | Total Sales |
+|---|---:|
+| 2019 | 399,729,036 |
+| 2020 | 400,441,641 |
+| 2021 | 400,835,581 |
+| **Grand Total** | **1,201,006,258** |
+
+### Example Country Results
+
+| Year | Country | Total Sales |
+|---|---|---:|
+| 2019 | Egypt | 7,169,300 |
+| 2020 | Egypt | 7,168,510 |
+| 2021 | Egypt | 7,042,157 |
+
+## 6. Notes
+- `ROLLUP` generates hierarchical aggregation levels.
+- Each year and country combination has its own sales total.
+- Rows where `country` is NULL represent yearly subtotals.
+- The row where both `year` and `country` are NULL represents the grand total.
+- `SUM()` calculates the total sales amount.
+- `TRIM()` removes trailing spaces from CHAR columns.
+
+## 7. Conclusion
+Successfully implemented and executed a ROLLUP query in PostgreSQL to generate country-level sales totals, annual summaries, and the overall grand total.
