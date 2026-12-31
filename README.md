@@ -18,7 +18,7 @@ SoftCart uses a hybrid data architecture combining relational databases, NoSQL d
 | Hadoop | Distributed storage and big data processing infrastructure |
 | Apache Spark | Large-scale data processing and analytics |
 | Apache Airflow | Workflow orchestration and scheduling |
-| Cognos Analytics / Looker Studio | Business intelligence and data visualization |
+| Looker Studio | Business intelligence and data visualization |
 
 ## Project Modules
 
@@ -29,7 +29,7 @@ SoftCart uses a hybrid data architecture combining relational databases, NoSQL d
 | Module 3 | Data Warehouse and Data Integration | Completed |
 | Module 4 | Big Data Platform | Planned |
 | Module 5 | Data Analytics | Planned |
-| Module 6 | Dashboard and Reporting | Planned |
+| Module 6 | Dashboard and Reporting | Completed |
 
 ## Repository Structure
 
@@ -51,6 +51,11 @@ Ecommerce-Data-Analytics-Platform/
 |   |-- sql/
 |   |-- docs/
 |   |   |-- data_warehouse_reporting/
+|   |-- README.md
+|
+|-- module_6_dashboard_reporting/
+|   |-- docs/
+|   |   |-- google_looker_studio/
 |   |-- README.md
 |
 |-- README.md
@@ -113,6 +118,22 @@ Key tasks:
 
 **Technologies:** PostgreSQL, pgAdmin 4, SQL, CSV.
 
+### Module 6: Dashboard and Reporting
+
+Created data visualizations and analytical reports using Google Looker Studio.
+
+Key tasks:
+- Imported the e-commerce dataset (`ecommerce.csv`) using the CSV File Upload Connector.
+- Created a data source and connected it to the report.
+- Displayed the first 10 dataset records in a table.
+- Created a line chart showing monthly sales for 2020.
+- Created a pie chart comparing total sales across product categories.
+- Created a bar chart analyzing quarterly mobile phone sales.
+
+**Technologies:** Google Looker Studio, CSV, Data Visualization.
+
+**Documentation:** Screenshots and implementation details are available in `module_6_dashboard_reporting/docs/google_looker_studio/`.
+
 ## Learning Goals
 
 - Design and implement relational databases.
@@ -126,6 +147,8 @@ Key tasks:
 
 The project is being developed incrementally.
 
-**3 out of 6 modules have been completed.**
+**4 out of 6 modules have been completed (approximately 67%).**
 
 Each completed module includes its implementation scripts, documentation, and practical results.
+
+The remaining modules will focus on Big Data Platform implementation and Data Analytics.
